@@ -51,10 +51,35 @@ Run `python main.py --help` to see the available stages. Individual stages use t
 
 ## Code
 
-- `main.py` runs the full analysis. `run.py` provides individual analysis commands.
-- `preprocess.py`, `cleaning.py`, `prepare.py`, and `dataset.py` prepare the data.
-- `features.py`, `context.py`, `models.py`, and `train.py` build features and train models.
-- `metrics.py` and the analysis modules evaluate predictions. `plot.py` creates the figure.
+```text
+eye_early_failure/
+├── main.py
+├── src/
+│   ├── preprocessing/
+│   │   ├── cleaning.py
+│   │   ├── dataset.py
+│   │   ├── features.py
+│   │   ├── prepare.py
+│   │   └── preprocess.py
+│   ├── modeling/
+│   │   ├── context.py
+│   │   ├── models.py
+│   │   └── train.py
+│   ├── evaluation/
+│   │   ├── fingerprint.py
+│   │   ├── holdout.py
+│   │   ├── importance.py
+│   │   ├── metrics.py
+│   │   ├── plot.py
+│   │   ├── relative.py
+│   │   ├── table.py
+│   │   └── within_item.py
+│   └── run.py
+├── assets/
+│   └── teaser.png
+├── requirements.txt
+└── README.md
+```
 
 ## Citation
 

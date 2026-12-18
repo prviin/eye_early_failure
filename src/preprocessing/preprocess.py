@@ -20,7 +20,7 @@ try:
         valid_fixations,
     )
 except ImportError:
-    from cleaning import (
+    from src.preprocessing.cleaning import (
         align,
         behavior,
         label,

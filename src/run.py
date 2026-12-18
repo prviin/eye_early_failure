@@ -5,14 +5,14 @@ import joblib
 import numpy as np
 import pandas as pd
 from scipy.special import expit
-import context
-import dataset
-import holdout
-import importance
-import metrics
-import train
-import within_item
-from features import FEATURES
+from src.modeling import context
+from src.preprocessing import dataset
+from src.evaluation import holdout
+from src.evaluation import importance
+from src.evaluation import metrics
+from src.modeling import train
+from src.evaluation import within_item
+from src.preprocessing.features import FEATURES
 
 
 def run_holdout(t, frames, meta_cols, output):
@@ -175,7 +175,7 @@ def main():
         ).to_csv(args.output / "survival.csv", index=False)
         return
     if args.command == "fingerprint":
-        import fingerprint
+        from src.evaluation import fingerprint
 
         (t, frames, meta) = dataset.load(args.data)
         d = fingerprint.run_h(t, frames[3], meta, 3)
@@ -201,7 +201,7 @@ def main():
         return
     scores = pd.read_parquet(args.models / "scores.parquet")
     if args.command == "table":
-        import table
+        from src.evaluation import table
 
         (t, frames, meta) = dataset.load(args.data)
         table.evaluate(

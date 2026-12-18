@@ -1,8 +1,8 @@
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from features import FEATURES, build_features
-from models import participant_folds
+from src.preprocessing.features import FEATURES, build_features
+from src.modeling.models import participant_folds
 
 
 def load(folder):

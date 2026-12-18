@@ -33,7 +33,7 @@ def build_commands(args):
             continue
         if stage == "preprocess":
             command = [
-                "preprocess.py",
+                "src.preprocessing.preprocess",
                 "--data-root",
                 raw,
                 "--output",
@@ -41,7 +41,7 @@ def build_commands(args):
             ]
         elif stage == "prepare":
             command = [
-                "prepare.py",
+                "src.preprocessing.prepare",
                 "--preprocessed",
                 output / "preprocessed",
                 "--raw",
@@ -51,7 +51,7 @@ def build_commands(args):
             ]
         elif stage == "plot":
             command = [
-                "plot.py",
+                "src.evaluation.plot",
                 "--evaluation",
                 evaluation,
                 "--output",
@@ -61,15 +61,15 @@ def build_commands(args):
             destination = output / stage if stage == "holdout" else evaluation
             if stage == "train":
                 destination = models
-            command = ["run.py", stage, "--data", prepared, "--output", destination]
+            command = ["src.run", stage, "--data", prepared, "--output", destination]
             if stage == "train":
                 command += ["--jobs", args.jobs]
             if stage in ("evaluate", "table", "importance", "within-item"):
                 command += ["--models", models]
             if stage == "table":
                 command += ["--holdout", output / "holdout"]
-        script, *options = command
-        commands.append([sys.executable, str(ROOT / script), *map(str, options)])
+        module, *options = command
+        commands.append([sys.executable, "-m", module, *map(str, options)])
     return commands
 
 

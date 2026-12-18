@@ -19,7 +19,7 @@ from sklearn.model_selection import (
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
-from features import finite
+from src.preprocessing.features import finite
 
 SEED = 42
 FAST_MODE = True
