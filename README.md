@@ -1,62 +1,60 @@
-![User history, item history, elapsed time, and early gaze inform when assistance might be needed before an answer.](assets/teaser.png)
+![Early gaze and task context inform when assistance might be needed.](assets/teaser.png)
 
 # Gaze-based Early Task Failure Prediction in Adaptive Visualizations
 
-Companion code for the **IUI Companion 2027** paper.
+1. PARVIN EMAMI
+2. LUIS A. LEIVA
 
-We evaluate whether early gaze improves task-failure prediction beyond user history, task metadata, item history, and elapsed time.
+Adaptive visualizations can anticipate when users may need assistance from gaze activity, but it remains unclear whether gaze provides useful information beyond what the system already knows about the user, the task, the visualization itself, and the elapsed time viewing it. Using the PERCEIV dataset (12,667 trials from 117 participants across three visualization types), we investigate the incremental predictive value of early gaze for identifying incorrect answers about the visualization. Gaze improved prediction over the elapsed time baseline and provided modest additional gains when user history was available. However, gaze provided no clear additional gain once item history was included or on unseen visualizations. We further show that generic gaze features contain visualization-specific information. These findings highlight the need to evaluate gaze against the information already available to the system.
+
+Link to the paper: [Gaze-based Early Task Failure Prediction in Adaptive Visualizations](https://doi.org/10.1145/3817121.3874911) — IUI Companion 2027.
+
+## Install libraries
+
+Use Python 3.10, preferably in a virtual environment.
+
+```bash
+pip install -r requirements.txt
+```
 
 ## Data
 
-Download [PERCEIV](https://github.com/Telefonica-Scientific-Research/perceiv) and follow its access instructions for omitted raw recordings.
-Preprocessing requires behavioral logs, fixation exports, continuous gaze markers, and stimulus images, with their original file and directory names.
-
-## Setup
-
-Use **Python 3.10** and run the commands from this directory.
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-## Code overview
-
-| Component | Files |
-| --- | --- |
-| Data preprocessing and preparation | [preprocess.py](preprocess.py), [cleaning.py](cleaning.py), [prepare.py](prepare.py), [dataset.py](dataset.py) |
-| 59 fixation features and their names (`FEATURES`) | [features.py](features.py) |
-| Six model families and nested cross-validation | [models.py](models.py) |
-| Model training and gaze–context fusion | [train.py](train.py) |
-| R0–R4 baselines and history features | [context.py](context.py) |
-| ROC-AUC, bootstrap intervals, and assistance timing | [metrics.py](metrics.py) |
-| Feature groups and permutation importance | [importance.py](importance.py) |
-| Visualization hold-out, relative gaze, and cold-start comparisons | [holdout.py](holdout.py), [relative.py](relative.py), [table.py](table.py) |
-| Within-item analysis and stimulus identification | [within_item.py](within_item.py), [fingerprint.py](fingerprint.py) |
-| Analysis commands and figures | [run.py](run.py), [plot.py](plot.py) |
+Download [PERCEIV](https://github.com/Telefonica-Scientific-Research/perceiv) and follow its access instructions for omitted raw recordings. Keep the original file and directory names. The analysis requires behavioral logs, fixation exports, continuous gaze markers, and stimulus images.
 
 ## Run
 
-Prepare the data, train the models, and evaluate prediction and assistance timing:
+From this folder, run the full analysis with one command:
 
 ```bash
-python preprocess.py --data-root /path/to/perceiv --output ../preprocessed
-python prepare.py --preprocessed ../preprocessed --raw /path/to/perceiv --output ../prepared
-python run.py train --data ../prepared --output ../models --jobs 4
-python run.py evaluate --data ../prepared --models ../models --output ../evaluation
-python plot.py --evaluation ../evaluation --output ../figures/fig2.pdf
+python main.py --data-root /path/to/perceiv --jobs 4
 ```
 
-Run the additional analyses:
+This preprocesses the data, trains the models, runs evaluation and additional analyses, and creates the paper figure. 
+
+Models, tables, and figures are saved under `outputs/`.
+
+```text
+-i, --data-root PATH   PERCEIV data folder
+-o, --output PATH      Output folder (default: outputs/)
+-j, --jobs INT         Parallel training jobs (default: 1, -1 uses all CPUs)
+--stage TEXT          all or one stage (default: all)
+--dry-run             Show commands without running them
+```
+
+Use a new output folder for a full run. To redraw the figure from a completed analysis:
 
 ```bash
-python run.py holdout --data ../prepared --output ../holdout
-python run.py table --data ../prepared --models ../models --holdout ../holdout --output ../evaluation
-python run.py importance --data ../prepared --models ../models --output ../evaluation
-python run.py within-item --data ../prepared --models ../models --output ../evaluation
-python run.py fingerprint --data ../prepared --output ../evaluation
-python run.py durations --data ../prepared --output ../evaluation
+python main.py --stage plot --output outputs
 ```
 
+Run `python main.py --help` to see the available stages. Individual stages use the files produced by earlier stages in the same output folder.
+
+## Code
+
+- `main.py` runs the full analysis. `run.py` provides individual analysis commands.
+- `preprocess.py`, `cleaning.py`, `prepare.py`, and `dataset.py` prepare the data.
+- `features.py`, `context.py`, `models.py`, and `train.py` build features and train models.
+- `metrics.py` and the analysis modules evaluate predictions. `plot.py` creates the figure.
 
 ## Citation
 
